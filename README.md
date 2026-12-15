@@ -95,8 +95,8 @@ python3 -m unittest tests.test_system -v
 | CLI smoke | 78ceed6 | evidence/09-cli-smoke.txt |
 
 Проверенная версия реализации: `78ceed65da7df5b4f38f9e4abf4df2369e5aff7f`.
-Хеш текущего итогового коммита: `git rev-parse HEAD`. История доступна командой `git log --oneline --graph --all`.
+Хеш реализации после слияния двух PR: `ff9390295fd1240b3e733b01c3a543f833c49763`. История доступна командой `git log --oneline --graph --all`.
 
-Две ветки: `feature/domain-rules` и `feature/http-storage`. [PR 1](https://github.com/reybrally/pr6-booking/pull/1) — правила. При публикации исходные локальные этапы перенесены в отдельные коммиты GitHub; в журналах нормализованы локальные пути. CI: `.github/workflows/tests.yml`.
+Две ветки: `feature/domain-rules` и `feature/http-storage`. [PR 1](https://github.com/reybrally/pr6-booking/pull/1) — правила; [PR 2](https://github.com/reybrally/pr6-booking/pull/2) — API и хранение. Оба объединены merge commit, без squash. Локальные этапы перенесены в отдельные коммиты GitHub; пути в журналах относительные. [CI: success](https://github.com/reybrally/pr6-booking/actions/runs/49591728302).
 
 ТЗ: ПР6, вариант 1.
