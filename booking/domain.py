@@ -3,6 +3,10 @@ from datetime import datetime, time, timedelta
 
 ACTIVE = "ACTIVE"
 CANCELLED = "CANCELLED"
+OPENING = time(8)
+CLOSING = time(20)
+MIN_DURATION = timedelta(minutes=30)
+MAX_DURATION = timedelta(hours=2)
 
 
 class BookingError(Exception):
@@ -26,9 +30,9 @@ def validate_interval(start: datetime, end: datetime) -> None:
         raise BookingError("INVALID_TIME", "Use local time without timezone offset")
     if start >= end:
         raise BookingError("INVALID_ORDER", "Start must precede end")
-    if start.date() != end.date() or start.time() < time(8) or end.time() > time(20):
+    if start.date() != end.date() or start.time() < OPENING or end.time() > CLOSING:
         raise BookingError("OUTSIDE_WORKING_HOURS", "Booking must fit within 08:00–20:00 of one day")
-    if not timedelta(minutes=30) <= end - start <= timedelta(hours=2):
+    if not MIN_DURATION <= end - start <= MAX_DURATION:
         raise BookingError("INVALID_DURATION", "Duration must be between 30 and 120 minutes")
 
 
