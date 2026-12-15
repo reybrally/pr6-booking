@@ -1,0 +1,282 @@
+test_U01_order (tests.test_unit.TestRules.test_U01_order) ... 
+  test_U01_order (tests.test_unit.TestRules.test_U01_order) (start=datetime.datetime(2030, 1, 16, 10, 0), end=datetime.datetime(2030, 1, 16, 10, 0)) ... ERROR
+  test_U01_order (tests.test_unit.TestRules.test_U01_order) (start=datetime.datetime(2030, 1, 16, 11, 0), end=datetime.datetime(2030, 1, 16, 10, 0)) ... ERROR
+test_U01_order (tests.test_unit.TestRules.test_U01_order) ... ERROR
+test_U02_working_hours (tests.test_unit.TestRules.test_U02_working_hours) ... ERROR
+test_U03_duration (tests.test_unit.TestRules.test_U03_duration) ... 
+  test_U03_duration (tests.test_unit.TestRules.test_U03_duration) (seconds=1799) ... ERROR
+  test_U03_duration (tests.test_unit.TestRules.test_U03_duration) (seconds=1800) ... ERROR
+  test_U03_duration (tests.test_unit.TestRules.test_U03_duration) (seconds=1801) ... ERROR
+  test_U03_duration (tests.test_unit.TestRules.test_U03_duration) (seconds=7199) ... ERROR
+  test_U03_duration (tests.test_unit.TestRules.test_U03_duration) (seconds=7200) ... ERROR
+  test_U03_duration (tests.test_unit.TestRules.test_U03_duration) (seconds=7201) ... ERROR
+test_U04_overlap (tests.test_unit.TestRules.test_U04_overlap) ... 
+  test_U04_overlap (tests.test_unit.TestRules.test_U04_overlap) (start=datetime.datetime(2030, 1, 16, 9, 0), end=datetime.datetime(2030, 1, 16, 10, 0)) ... ERROR
+  test_U04_overlap (tests.test_unit.TestRules.test_U04_overlap) (start=datetime.datetime(2030, 1, 16, 11, 0), end=datetime.datetime(2030, 1, 16, 12, 0)) ... ERROR
+  test_U04_overlap (tests.test_unit.TestRules.test_U04_overlap) (start=datetime.datetime(2030, 1, 16, 9, 0), end=datetime.datetime(2030, 1, 16, 9, 59)) ... ERROR
+  test_U04_overlap (tests.test_unit.TestRules.test_U04_overlap) (start=datetime.datetime(2030, 1, 16, 11, 1), end=datetime.datetime(2030, 1, 16, 12, 0)) ... ERROR
+  test_U04_overlap (tests.test_unit.TestRules.test_U04_overlap) (start=datetime.datetime(2030, 1, 16, 9, 30), end=datetime.datetime(2030, 1, 16, 10, 30)) ... ERROR
+  test_U04_overlap (tests.test_unit.TestRules.test_U04_overlap) (start=datetime.datetime(2030, 1, 16, 10, 30), end=datetime.datetime(2030, 1, 16, 11, 30)) ... ERROR
+  test_U04_overlap (tests.test_unit.TestRules.test_U04_overlap) (start=datetime.datetime(2030, 1, 16, 10, 0), end=datetime.datetime(2030, 1, 16, 11, 0)) ... ERROR
+  test_U04_overlap (tests.test_unit.TestRules.test_U04_overlap) (start=datetime.datetime(2030, 1, 16, 10, 10), end=datetime.datetime(2030, 1, 16, 10, 50)) ... ERROR
+  test_U04_overlap (tests.test_unit.TestRules.test_U04_overlap) (start=datetime.datetime(2030, 1, 16, 9, 0), end=datetime.datetime(2030, 1, 16, 12, 0)) ... ERROR
+  test_U04_overlap (tests.test_unit.TestRules.test_U04_overlap) (start=datetime.datetime(2030, 1, 16, 10, 59, 59), end=datetime.datetime(2030, 1, 16, 12, 0)) ... ERROR
+test_U05_cancel_owner_and_status (tests.test_unit.TestRules.test_U05_cancel_owner_and_status) ... ERROR
+test_U06_cancel_time_boundary (tests.test_unit.TestRules.test_U06_cancel_time_boundary) ... ERROR
+test_U07_identifiers (tests.test_unit.TestRules.test_U07_identifiers) ... ERROR
+
+======================================================================
+ERROR: test_U01_order (tests.test_unit.TestRules.test_U01_order) (start=datetime.datetime(2030, 1, 16, 10, 0), end=datetime.datetime(2030, 1, 16, 10, 0))
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tests/test_unit.py", line 20, in test_U01_order
+    self.assert_code("INVALID_ORDER", validate_interval, start, end)
+  File "tests/test_unit.py", line 14, in assert_code
+    fn(*args)
+  File "booking/domain.py", line 25, in validate_interval
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_U01_order (tests.test_unit.TestRules.test_U01_order) (start=datetime.datetime(2030, 1, 16, 11, 0), end=datetime.datetime(2030, 1, 16, 10, 0))
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tests/test_unit.py", line 20, in test_U01_order
+    self.assert_code("INVALID_ORDER", validate_interval, start, end)
+  File "tests/test_unit.py", line 14, in assert_code
+    fn(*args)
+  File "booking/domain.py", line 25, in validate_interval
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_U01_order (tests.test_unit.TestRules.test_U01_order)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tests/test_unit.py", line 21, in test_U01_order
+    validate_interval(t(10), t(11))
+  File "booking/domain.py", line 25, in validate_interval
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_U02_working_hours (tests.test_unit.TestRules.test_U02_working_hours)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tests/test_unit.py", line 25, in test_U02_working_hours
+    validate_interval(start, end)
+  File "booking/domain.py", line 25, in validate_interval
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_U03_duration (tests.test_unit.TestRules.test_U03_duration) (seconds=1799)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tests/test_unit.py", line 37, in test_U03_duration
+    self.assert_code("INVALID_DURATION", validate_interval, t(10), end)
+  File "tests/test_unit.py", line 14, in assert_code
+    fn(*args)
+  File "booking/domain.py", line 25, in validate_interval
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_U03_duration (tests.test_unit.TestRules.test_U03_duration) (seconds=1800)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tests/test_unit.py", line 35, in test_U03_duration
+    validate_interval(t(10), end)
+  File "booking/domain.py", line 25, in validate_interval
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_U03_duration (tests.test_unit.TestRules.test_U03_duration) (seconds=1801)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tests/test_unit.py", line 35, in test_U03_duration
+    validate_interval(t(10), end)
+  File "booking/domain.py", line 25, in validate_interval
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_U03_duration (tests.test_unit.TestRules.test_U03_duration) (seconds=7199)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tests/test_unit.py", line 35, in test_U03_duration
+    validate_interval(t(10), end)
+  File "booking/domain.py", line 25, in validate_interval
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_U03_duration (tests.test_unit.TestRules.test_U03_duration) (seconds=7200)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tests/test_unit.py", line 35, in test_U03_duration
+    validate_interval(t(10), end)
+  File "booking/domain.py", line 25, in validate_interval
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_U03_duration (tests.test_unit.TestRules.test_U03_duration) (seconds=7201)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tests/test_unit.py", line 37, in test_U03_duration
+    self.assert_code("INVALID_DURATION", validate_interval, t(10), end)
+  File "tests/test_unit.py", line 14, in assert_code
+    fn(*args)
+  File "booking/domain.py", line 25, in validate_interval
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_U04_overlap (tests.test_unit.TestRules.test_U04_overlap) (start=datetime.datetime(2030, 1, 16, 9, 0), end=datetime.datetime(2030, 1, 16, 10, 0))
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tests/test_unit.py", line 48, in test_U04_overlap
+    self.assertEqual(expected, overlaps(t(10), t(11), start, end))
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "booking/domain.py", line 29, in overlaps
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_U04_overlap (tests.test_unit.TestRules.test_U04_overlap) (start=datetime.datetime(2030, 1, 16, 11, 0), end=datetime.datetime(2030, 1, 16, 12, 0))
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tests/test_unit.py", line 48, in test_U04_overlap
+    self.assertEqual(expected, overlaps(t(10), t(11), start, end))
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "booking/domain.py", line 29, in overlaps
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_U04_overlap (tests.test_unit.TestRules.test_U04_overlap) (start=datetime.datetime(2030, 1, 16, 9, 0), end=datetime.datetime(2030, 1, 16, 9, 59))
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tests/test_unit.py", line 48, in test_U04_overlap
+    self.assertEqual(expected, overlaps(t(10), t(11), start, end))
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "booking/domain.py", line 29, in overlaps
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_U04_overlap (tests.test_unit.TestRules.test_U04_overlap) (start=datetime.datetime(2030, 1, 16, 11, 1), end=datetime.datetime(2030, 1, 16, 12, 0))
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tests/test_unit.py", line 48, in test_U04_overlap
+    self.assertEqual(expected, overlaps(t(10), t(11), start, end))
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "booking/domain.py", line 29, in overlaps
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_U04_overlap (tests.test_unit.TestRules.test_U04_overlap) (start=datetime.datetime(2030, 1, 16, 9, 30), end=datetime.datetime(2030, 1, 16, 10, 30))
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tests/test_unit.py", line 48, in test_U04_overlap
+    self.assertEqual(expected, overlaps(t(10), t(11), start, end))
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "booking/domain.py", line 29, in overlaps
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_U04_overlap (tests.test_unit.TestRules.test_U04_overlap) (start=datetime.datetime(2030, 1, 16, 10, 30), end=datetime.datetime(2030, 1, 16, 11, 30))
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tests/test_unit.py", line 48, in test_U04_overlap
+    self.assertEqual(expected, overlaps(t(10), t(11), start, end))
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "booking/domain.py", line 29, in overlaps
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_U04_overlap (tests.test_unit.TestRules.test_U04_overlap) (start=datetime.datetime(2030, 1, 16, 10, 0), end=datetime.datetime(2030, 1, 16, 11, 0))
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tests/test_unit.py", line 48, in test_U04_overlap
+    self.assertEqual(expected, overlaps(t(10), t(11), start, end))
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "booking/domain.py", line 29, in overlaps
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_U04_overlap (tests.test_unit.TestRules.test_U04_overlap) (start=datetime.datetime(2030, 1, 16, 10, 10), end=datetime.datetime(2030, 1, 16, 10, 50))
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tests/test_unit.py", line 48, in test_U04_overlap
+    self.assertEqual(expected, overlaps(t(10), t(11), start, end))
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "booking/domain.py", line 29, in overlaps
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_U04_overlap (tests.test_unit.TestRules.test_U04_overlap) (start=datetime.datetime(2030, 1, 16, 9, 0), end=datetime.datetime(2030, 1, 16, 12, 0))
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tests/test_unit.py", line 48, in test_U04_overlap
+    self.assertEqual(expected, overlaps(t(10), t(11), start, end))
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "booking/domain.py", line 29, in overlaps
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_U04_overlap (tests.test_unit.TestRules.test_U04_overlap) (start=datetime.datetime(2030, 1, 16, 10, 59, 59), end=datetime.datetime(2030, 1, 16, 12, 0))
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tests/test_unit.py", line 48, in test_U04_overlap
+    self.assertEqual(expected, overlaps(t(10), t(11), start, end))
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "booking/domain.py", line 29, in overlaps
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_U05_cancel_owner_and_status (tests.test_unit.TestRules.test_U05_cancel_owner_and_status)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tests/test_unit.py", line 53, in test_U05_cancel_owner_and_status
+    validate_cancellation(booking, "u1", t(9, 59, 59))
+  File "booking/domain.py", line 33, in validate_cancellation
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_U06_cancel_time_boundary (tests.test_unit.TestRules.test_U06_cancel_time_boundary)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tests/test_unit.py", line 61, in test_U06_cancel_time_boundary
+    self.assert_code("ALREADY_STARTED", validate_cancellation, booking, "u1", now)
+  File "tests/test_unit.py", line 14, in assert_code
+    fn(*args)
+  File "booking/domain.py", line 33, in validate_cancellation
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_U07_identifiers (tests.test_unit.TestRules.test_U07_identifiers)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tests/test_unit.py", line 66, in test_U07_identifiers
+    self.assertEqual(value, validate_id(value))
+                            ^^^^^^^^^^^^^^^^^^
+  File "booking/domain.py", line 37, in validate_id
+    raise NotImplementedError
+NotImplementedError
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.003s
+
+FAILED (errors=23)
