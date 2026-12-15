@@ -66,3 +66,7 @@ class TestRules(unittest.TestCase):
             self.assertEqual(value, validate_id(value))
         for value in ("", " ", " u1 ", None, 42):
             self.assert_code("INVALID_ID", validate_id, value)
+
+    def test_U08_time_precision(self):
+        self.assert_code("INVALID_TIME", validate_interval, t(10).replace(microsecond=1), t(11))
+        validate_interval(t(10, 0, 1), t(11, 0, 1))
