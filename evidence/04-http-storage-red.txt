@@ -1,0 +1,372 @@
+test_A01_create (tests.test_api.TestHttpAPI.test_A01_create) ... ERROR
+test_A02_get (tests.test_api.TestHttpAPI.test_A02_get) ... ERROR
+test_A03_list (tests.test_api.TestHttpAPI.test_A03_list) ... ERROR
+test_A04_cancel (tests.test_api.TestHttpAPI.test_A04_cancel) ... ERROR
+test_A05_invalid_input (tests.test_api.TestHttpAPI.test_A05_invalid_input) ... ERROR
+test_A06_domain_errors_are_http_errors (tests.test_api.TestHttpAPI.test_A06_domain_errors_are_http_errors) ... ERROR
+test_A07_cancel_errors (tests.test_api.TestHttpAPI.test_A07_cancel_errors) ... ERROR
+test_A08_unknown_room_and_booking (tests.test_api.TestHttpAPI.test_A08_unknown_room_and_booking) ... ERROR
+test_A09_http_routing (tests.test_api.TestHttpAPI.test_A09_http_routing) ... ERROR
+test_A10_notification_failed_returns_saved_id (tests.test_api.TestHttpAPI.test_A10_notification_failed_returns_saved_id) ... ERROR
+test_C01_payload_and_saved_before_notify (tests.test_contract.TestNotificationContract.test_C01_payload_and_saved_before_notify) ... ERROR
+test_C02_two_users_and_rooms (tests.test_contract.TestNotificationContract.test_C02_two_users_and_rooms) ... ERROR
+test_C03_seconds_are_preserved (tests.test_contract.TestNotificationContract.test_C03_seconds_are_preserved) ... ERROR
+test_C04_no_notification_for_refused_create_or_cancel (tests.test_contract.TestNotificationContract.test_C04_no_notification_for_refused_create_or_cancel) ... ERROR
+test_C05_upstream_failure_retains_booking (tests.test_contract.TestNotificationContract.test_C05_upstream_failure_retains_booking) ... ERROR
+test_S01_create_read_restart_and_list (tests.test_system.TestSystem.test_S01_create_read_restart_and_list) ... ERROR
+test_S02_overlap_touching_and_other_room (tests.test_system.TestSystem.test_S02_overlap_touching_and_other_room) ... ERROR
+test_S03_cancel_and_rebook_after_restart (tests.test_system.TestSystem.test_S03_cancel_and_rebook_after_restart) ... ERROR
+test_S04_forbidden_cancellation (tests.test_system.TestSystem.test_S04_forbidden_cancellation) ... ERROR
+test_S05_invalid_request_no_storage_or_notify (tests.test_system.TestSystem.test_S05_invalid_request_no_storage_or_notify) ... ERROR
+test_S06_unknown_identifiers (tests.test_system.TestSystem.test_S06_unknown_identifiers) ... ERROR
+test_S07_two_concurrent_bookings_same_interval (tests.test_system.TestSystem.test_S07_two_concurrent_bookings_same_interval) ... ERROR
+test_S08_two_concurrent_cancel_requests (tests.test_system.TestSystem.test_S08_two_concurrent_cancel_requests) ... ERROR
+test_U01_order (tests.test_unit.TestRules.test_U01_order) ... ok
+test_U02_working_hours (tests.test_unit.TestRules.test_U02_working_hours) ... ok
+test_U03_duration (tests.test_unit.TestRules.test_U03_duration) ... ok
+test_U04_overlap (tests.test_unit.TestRules.test_U04_overlap) ... ok
+test_U05_cancel_owner_and_status (tests.test_unit.TestRules.test_U05_cancel_owner_and_status) ... ok
+test_U06_cancel_time_boundary (tests.test_unit.TestRules.test_U06_cancel_time_boundary) ... ok
+test_U07_identifiers (tests.test_unit.TestRules.test_U07_identifiers) ... ok
+
+======================================================================
+ERROR: test_A01_create (tests.test_api.TestHttpAPI.test_A01_create)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tests/test_api.py", line 14, in setUp
+    self.url = self.server.__enter__()
+               ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/contextlib.py", line 137, in __enter__
+    return next(self.gen)
+           ^^^^^^^^^^^^^^
+  File "tests/helpers.py", line 47, in api_server
+    with run_server(make_server(service)) as url:
+                    ^^^^^^^^^^^^^^^^^^^^
+  File "booking/api.py", line 2, in make_server
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_A02_get (tests.test_api.TestHttpAPI.test_A02_get)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tests/test_api.py", line 14, in setUp
+    self.url = self.server.__enter__()
+               ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/contextlib.py", line 137, in __enter__
+    return next(self.gen)
+           ^^^^^^^^^^^^^^
+  File "tests/helpers.py", line 47, in api_server
+    with run_server(make_server(service)) as url:
+                    ^^^^^^^^^^^^^^^^^^^^
+  File "booking/api.py", line 2, in make_server
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_A03_list (tests.test_api.TestHttpAPI.test_A03_list)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tests/test_api.py", line 14, in setUp
+    self.url = self.server.__enter__()
+               ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/contextlib.py", line 137, in __enter__
+    return next(self.gen)
+           ^^^^^^^^^^^^^^
+  File "tests/helpers.py", line 47, in api_server
+    with run_server(make_server(service)) as url:
+                    ^^^^^^^^^^^^^^^^^^^^
+  File "booking/api.py", line 2, in make_server
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_A04_cancel (tests.test_api.TestHttpAPI.test_A04_cancel)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tests/test_api.py", line 14, in setUp
+    self.url = self.server.__enter__()
+               ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/contextlib.py", line 137, in __enter__
+    return next(self.gen)
+           ^^^^^^^^^^^^^^
+  File "tests/helpers.py", line 47, in api_server
+    with run_server(make_server(service)) as url:
+                    ^^^^^^^^^^^^^^^^^^^^
+  File "booking/api.py", line 2, in make_server
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_A05_invalid_input (tests.test_api.TestHttpAPI.test_A05_invalid_input)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tests/test_api.py", line 14, in setUp
+    self.url = self.server.__enter__()
+               ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/contextlib.py", line 137, in __enter__
+    return next(self.gen)
+           ^^^^^^^^^^^^^^
+  File "tests/helpers.py", line 47, in api_server
+    with run_server(make_server(service)) as url:
+                    ^^^^^^^^^^^^^^^^^^^^
+  File "booking/api.py", line 2, in make_server
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_A06_domain_errors_are_http_errors (tests.test_api.TestHttpAPI.test_A06_domain_errors_are_http_errors)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tests/test_api.py", line 14, in setUp
+    self.url = self.server.__enter__()
+               ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/contextlib.py", line 137, in __enter__
+    return next(self.gen)
+           ^^^^^^^^^^^^^^
+  File "tests/helpers.py", line 47, in api_server
+    with run_server(make_server(service)) as url:
+                    ^^^^^^^^^^^^^^^^^^^^
+  File "booking/api.py", line 2, in make_server
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_A07_cancel_errors (tests.test_api.TestHttpAPI.test_A07_cancel_errors)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tests/test_api.py", line 14, in setUp
+    self.url = self.server.__enter__()
+               ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/contextlib.py", line 137, in __enter__
+    return next(self.gen)
+           ^^^^^^^^^^^^^^
+  File "tests/helpers.py", line 47, in api_server
+    with run_server(make_server(service)) as url:
+                    ^^^^^^^^^^^^^^^^^^^^
+  File "booking/api.py", line 2, in make_server
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_A08_unknown_room_and_booking (tests.test_api.TestHttpAPI.test_A08_unknown_room_and_booking)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tests/test_api.py", line 14, in setUp
+    self.url = self.server.__enter__()
+               ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/contextlib.py", line 137, in __enter__
+    return next(self.gen)
+           ^^^^^^^^^^^^^^
+  File "tests/helpers.py", line 47, in api_server
+    with run_server(make_server(service)) as url:
+                    ^^^^^^^^^^^^^^^^^^^^
+  File "booking/api.py", line 2, in make_server
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_A09_http_routing (tests.test_api.TestHttpAPI.test_A09_http_routing)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tests/test_api.py", line 14, in setUp
+    self.url = self.server.__enter__()
+               ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/contextlib.py", line 137, in __enter__
+    return next(self.gen)
+           ^^^^^^^^^^^^^^
+  File "tests/helpers.py", line 47, in api_server
+    with run_server(make_server(service)) as url:
+                    ^^^^^^^^^^^^^^^^^^^^
+  File "booking/api.py", line 2, in make_server
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_A10_notification_failed_returns_saved_id (tests.test_api.TestHttpAPI.test_A10_notification_failed_returns_saved_id)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tests/test_api.py", line 14, in setUp
+    self.url = self.server.__enter__()
+               ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/contextlib.py", line 137, in __enter__
+    return next(self.gen)
+           ^^^^^^^^^^^^^^
+  File "tests/helpers.py", line 47, in api_server
+    with run_server(make_server(service)) as url:
+                    ^^^^^^^^^^^^^^^^^^^^
+  File "booking/api.py", line 2, in make_server
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_C01_payload_and_saved_before_notify (tests.test_contract.TestNotificationContract.test_C01_payload_and_saved_before_notify)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tests/test_contract.py", line 18, in setUp
+    self.repo = SQLiteRepository(Path(self.tmp.name) / "booking.sqlite3")
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "booking/storage.py", line 3, in __init__
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_C02_two_users_and_rooms (tests.test_contract.TestNotificationContract.test_C02_two_users_and_rooms)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tests/test_contract.py", line 18, in setUp
+    self.repo = SQLiteRepository(Path(self.tmp.name) / "booking.sqlite3")
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "booking/storage.py", line 3, in __init__
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_C03_seconds_are_preserved (tests.test_contract.TestNotificationContract.test_C03_seconds_are_preserved)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tests/test_contract.py", line 18, in setUp
+    self.repo = SQLiteRepository(Path(self.tmp.name) / "booking.sqlite3")
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "booking/storage.py", line 3, in __init__
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_C04_no_notification_for_refused_create_or_cancel (tests.test_contract.TestNotificationContract.test_C04_no_notification_for_refused_create_or_cancel)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tests/test_contract.py", line 18, in setUp
+    self.repo = SQLiteRepository(Path(self.tmp.name) / "booking.sqlite3")
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "booking/storage.py", line 3, in __init__
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_C05_upstream_failure_retains_booking (tests.test_contract.TestNotificationContract.test_C05_upstream_failure_retains_booking)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tests/test_contract.py", line 18, in setUp
+    self.repo = SQLiteRepository(Path(self.tmp.name) / "booking.sqlite3")
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "booking/storage.py", line 3, in __init__
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_S01_create_read_restart_and_list (tests.test_system.TestSystem.test_S01_create_read_restart_and_list)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tests/test_system.py", line 27, in test_S01_create_read_restart_and_list
+    with api_server(self.service()) as url:
+                    ^^^^^^^^^^^^^^
+  File "tests/test_system.py", line 21, in service
+    return BookingService(SQLiteRepository(self.db), self.notifier, lambda:self.now)
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "booking/storage.py", line 3, in __init__
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_S02_overlap_touching_and_other_room (tests.test_system.TestSystem.test_S02_overlap_touching_and_other_room)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tests/test_system.py", line 39, in test_S02_overlap_touching_and_other_room
+    with api_server(self.service()) as url:
+                    ^^^^^^^^^^^^^^
+  File "tests/test_system.py", line 21, in service
+    return BookingService(SQLiteRepository(self.db), self.notifier, lambda:self.now)
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "booking/storage.py", line 3, in __init__
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_S03_cancel_and_rebook_after_restart (tests.test_system.TestSystem.test_S03_cancel_and_rebook_after_restart)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tests/test_system.py", line 48, in test_S03_cancel_and_rebook_after_restart
+    with api_server(self.service()) as url:
+                    ^^^^^^^^^^^^^^
+  File "tests/test_system.py", line 21, in service
+    return BookingService(SQLiteRepository(self.db), self.notifier, lambda:self.now)
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "booking/storage.py", line 3, in __init__
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_S04_forbidden_cancellation (tests.test_system.TestSystem.test_S04_forbidden_cancellation)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tests/test_system.py", line 62, in test_S04_forbidden_cancellation
+    with api_server(self.service()) as url:
+                    ^^^^^^^^^^^^^^
+  File "tests/test_system.py", line 21, in service
+    return BookingService(SQLiteRepository(self.db), self.notifier, lambda:self.now)
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "booking/storage.py", line 3, in __init__
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_S05_invalid_request_no_storage_or_notify (tests.test_system.TestSystem.test_S05_invalid_request_no_storage_or_notify)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tests/test_system.py", line 72, in test_S05_invalid_request_no_storage_or_notify
+    with api_server(self.service()) as url:
+                    ^^^^^^^^^^^^^^
+  File "tests/test_system.py", line 21, in service
+    return BookingService(SQLiteRepository(self.db), self.notifier, lambda:self.now)
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "booking/storage.py", line 3, in __init__
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_S06_unknown_identifiers (tests.test_system.TestSystem.test_S06_unknown_identifiers)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tests/test_system.py", line 81, in test_S06_unknown_identifiers
+    with api_server(self.service()) as url:
+                    ^^^^^^^^^^^^^^
+  File "tests/test_system.py", line 21, in service
+    return BookingService(SQLiteRepository(self.db), self.notifier, lambda:self.now)
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "booking/storage.py", line 3, in __init__
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_S07_two_concurrent_bookings_same_interval (tests.test_system.TestSystem.test_S07_two_concurrent_bookings_same_interval)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tests/test_system.py", line 91, in test_S07_two_concurrent_bookings_same_interval
+    with api_server(self.service()) as first, api_server(self.service()) as second:
+                    ^^^^^^^^^^^^^^
+  File "tests/test_system.py", line 21, in service
+    return BookingService(SQLiteRepository(self.db), self.notifier, lambda:self.now)
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "booking/storage.py", line 3, in __init__
+    raise NotImplementedError
+NotImplementedError
+
+======================================================================
+ERROR: test_S08_two_concurrent_cancel_requests (tests.test_system.TestSystem.test_S08_two_concurrent_cancel_requests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tests/test_system.py", line 104, in test_S08_two_concurrent_cancel_requests
+    with api_server(self.service()) as first, api_server(self.service()) as second:
+                    ^^^^^^^^^^^^^^
+  File "tests/test_system.py", line 21, in service
+    return BookingService(SQLiteRepository(self.db), self.notifier, lambda:self.now)
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "booking/storage.py", line 3, in __init__
+    raise NotImplementedError
+NotImplementedError
+
+----------------------------------------------------------------------
+Ran 30 tests in 0.006s
+
+FAILED (errors=23)
