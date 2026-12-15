@@ -38,6 +38,17 @@ class SQLiteRepository:
         finally:
             db.close()  # An open transaction is rolled back on close.
 
+    @contextmanager
+    def _write_transaction(self):
+        with self._connection() as db:
+            db.execute("BEGIN IMMEDIATE")
+            try:
+                yield db
+                db.commit()
+            except BaseException:
+                db.rollback()
+                raise
+
     @staticmethod
     def _booking(row):
         return Booking(row["id"], row["room_id"], row["user_id"],
@@ -57,8 +68,7 @@ class SQLiteRepository:
         return cls._booking(row)
 
     def create(self, booking):
-        with self._connection() as db:
-            db.execute("BEGIN IMMEDIATE")
+        with self._write_transaction() as db:
             self._require_room(db, booking.room_id)
             clash = db.execute("""
                 SELECT id FROM bookings
@@ -73,7 +83,6 @@ class SQLiteRepository:
                        (booking.id, booking.room_id, booking.user_id,
                         booking.start.isoformat(timespec="seconds"),
                         booking.end.isoformat(timespec="seconds"), ACTIVE))
-            db.commit()
         return booking
 
     def get(self, booking_id):
@@ -87,11 +96,9 @@ class SQLiteRepository:
             return [self._booking(row) for row in rows]
 
     def cancel(self, booking_id, user_id, now):
-        with self._connection() as db:
-            db.execute("BEGIN IMMEDIATE")
+        with self._write_transaction() as db:
             existing = self._get(db, booking_id)
             validate_cancellation(existing, user_id, now)
             db.execute("UPDATE bookings SET status=? WHERE id=?", (CANCELLED, booking_id))
             updated = self._get(db, booking_id)
-            db.commit()
         return updated

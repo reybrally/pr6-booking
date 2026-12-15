@@ -20,7 +20,7 @@ def main():
     clock = lambda: datetime.now(ZoneInfo("Europe/Moscow")).replace(tzinfo=None)
     service = BookingService(SQLiteRepository(args.db), notifier, clock)
     with make_server(service, args.host, args.port) as server:
-        print(f"Listening on http://{args.host}:{args.port}", flush=True)
+        print(f"Listening on http://{args.host}:{server.server_address[1]}", flush=True)
         try:
             server.serve_forever()
         except KeyboardInterrupt:
