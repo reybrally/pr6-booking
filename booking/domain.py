@@ -1,5 +1,5 @@
 from dataclasses import dataclass
-from datetime import datetime
+from datetime import datetime, time, timedelta
 
 ACTIVE = "ACTIVE"
 CANCELLED = "CANCELLED"
@@ -22,16 +22,30 @@ class Booking:
 
 
 def validate_interval(start: datetime, end: datetime) -> None:
-    raise NotImplementedError
+    if start.tzinfo is not None or end.tzinfo is not None:
+        raise BookingError("INVALID_TIME", "Use local time without timezone offset")
+    if start >= end:
+        raise BookingError("INVALID_ORDER", "Start must precede end")
+    if start.date() != end.date() or start.time() < time(8) or end.time() > time(20):
+        raise BookingError("OUTSIDE_WORKING_HOURS", "Booking must fit within 08:00–20:00 of one day")
+    if not timedelta(minutes=30) <= end - start <= timedelta(hours=2):
+        raise BookingError("INVALID_DURATION", "Duration must be between 30 and 120 minutes")
 
 
 def overlaps(start: datetime, end: datetime, other_start: datetime, other_end: datetime) -> bool:
-    raise NotImplementedError
+    return start < other_end and other_start < end
 
 
 def validate_cancellation(booking: Booking, user_id: str, now: datetime) -> None:
-    raise NotImplementedError
+    if booking.user_id != user_id:
+        raise BookingError("NOT_OWNER", "Only the owner can cancel", 403)
+    if booking.status != ACTIVE:
+        raise BookingError("NOT_ACTIVE", "Booking is not active", 409)
+    if now >= booking.start:
+        raise BookingError("ALREADY_STARTED", "Booking already started", 409)
 
 
 def validate_id(value: str) -> str:
-    raise NotImplementedError
+    if not isinstance(value, str) or not value or value != value.strip():
+        raise BookingError("INVALID_ID", "Identifier must be a non-empty trimmed string")
+    return value
