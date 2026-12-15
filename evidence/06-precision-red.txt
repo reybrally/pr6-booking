@@ -1,0 +1,24 @@
+test_U01_order (tests.test_unit.TestRules.test_U01_order) ... ok
+test_U02_working_hours (tests.test_unit.TestRules.test_U02_working_hours) ... ok
+test_U03_duration (tests.test_unit.TestRules.test_U03_duration) ... ok
+test_U04_overlap (tests.test_unit.TestRules.test_U04_overlap) ... ok
+test_U05_cancel_owner_and_status (tests.test_unit.TestRules.test_U05_cancel_owner_and_status) ... ok
+test_U06_cancel_time_boundary (tests.test_unit.TestRules.test_U06_cancel_time_boundary) ... ok
+test_U07_identifiers (tests.test_unit.TestRules.test_U07_identifiers) ... ok
+test_U08_time_precision (tests.test_unit.TestRules.test_U08_time_precision) ... FAIL
+
+======================================================================
+FAIL: test_U08_time_precision (tests.test_unit.TestRules.test_U08_time_precision)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tests/test_unit.py", line 71, in test_U08_time_precision
+    self.assert_code("INVALID_TIME", validate_interval, t(10).replace(microsecond=1), t(11))
+  File "tests/test_unit.py", line 13, in assert_code
+    with self.assertRaises(BookingError) as caught:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: BookingError not raised
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.001s
+
+FAILED (failures=1)

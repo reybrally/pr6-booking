@@ -1,0 +1,6 @@
+Listening on http://127.0.0.1:34687
+POST /bookings -> 201 {'id': 'c2f0604c-d279-49f5-b43c-c52cf0ef2964', 'room_id': 'r1', 'user_id': 'smoke-user', 'start': '2026-12-16T10:00:00', 'end': '2026-12-16T11:00:00', 'status': 'ACTIVE', 'notification_status': 'SENT'}
+GET /bookings/{id} -> 200 {'id': 'c2f0604c-d279-49f5-b43c-c52cf0ef2964', 'room_id': 'r1', 'user_id': 'smoke-user', 'start': '2026-12-16T10:00:00', 'end': '2026-12-16T11:00:00', 'status': 'ACTIVE'}
+POST /bookings/{id}/cancel -> 200 {'id': 'c2f0604c-d279-49f5-b43c-c52cf0ef2964', 'room_id': 'r1', 'user_id': 'smoke-user', 'start': '2026-12-16T10:00:00', 'end': '2026-12-16T11:00:00', 'status': 'CANCELLED'}
+GET /rooms/r1/bookings -> 200 [{'id': 'c2f0604c-d279-49f5-b43c-c52cf0ef2964', 'room_id': 'r1', 'user_id': 'smoke-user', 'start': '2026-12-16T10:00:00', 'end': '2026-12-16T11:00:00', 'status': 'CANCELLED'}]
+CLI smoke: OK

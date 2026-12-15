@@ -1,0 +1,36 @@
+test_A01_create (tests.test_api.TestHttpAPI.test_A01_create) ... ok
+test_A02_get (tests.test_api.TestHttpAPI.test_A02_get) ... ok
+test_A03_list (tests.test_api.TestHttpAPI.test_A03_list) ... ok
+test_A04_cancel (tests.test_api.TestHttpAPI.test_A04_cancel) ... ok
+test_A05_invalid_input (tests.test_api.TestHttpAPI.test_A05_invalid_input) ... ok
+test_A06_domain_errors_are_http_errors (tests.test_api.TestHttpAPI.test_A06_domain_errors_are_http_errors) ... ok
+test_A07_cancel_errors (tests.test_api.TestHttpAPI.test_A07_cancel_errors) ... ok
+test_A08_unknown_room_and_booking (tests.test_api.TestHttpAPI.test_A08_unknown_room_and_booking) ... ok
+test_A09_http_routing (tests.test_api.TestHttpAPI.test_A09_http_routing) ... ok
+test_A10_notification_failed_returns_saved_id (tests.test_api.TestHttpAPI.test_A10_notification_failed_returns_saved_id) ... ok
+test_C01_payload_and_saved_before_notify (tests.test_contract.TestNotificationContract.test_C01_payload_and_saved_before_notify) ... ok
+test_C02_two_users_and_rooms (tests.test_contract.TestNotificationContract.test_C02_two_users_and_rooms) ... ok
+test_C03_seconds_are_preserved (tests.test_contract.TestNotificationContract.test_C03_seconds_are_preserved) ... ok
+test_C04_no_notification_for_refused_create_or_cancel (tests.test_contract.TestNotificationContract.test_C04_no_notification_for_refused_create_or_cancel) ... ok
+test_C05_upstream_failure_retains_booking (tests.test_contract.TestNotificationContract.test_C05_upstream_failure_retains_booking) ... ok
+test_S01_create_read_restart_and_list (tests.test_system.TestSystem.test_S01_create_read_restart_and_list) ... ok
+test_S02_overlap_touching_and_other_room (tests.test_system.TestSystem.test_S02_overlap_touching_and_other_room) ... ok
+test_S03_cancel_and_rebook_after_restart (tests.test_system.TestSystem.test_S03_cancel_and_rebook_after_restart) ... ok
+test_S04_forbidden_cancellation (tests.test_system.TestSystem.test_S04_forbidden_cancellation) ... ok
+test_S05_invalid_request_no_storage_or_notify (tests.test_system.TestSystem.test_S05_invalid_request_no_storage_or_notify) ... ok
+test_S06_unknown_identifiers (tests.test_system.TestSystem.test_S06_unknown_identifiers) ... ok
+test_S07_two_concurrent_bookings_same_interval (tests.test_system.TestSystem.test_S07_two_concurrent_bookings_same_interval) ... ok
+test_S08_two_concurrent_cancel_requests (tests.test_system.TestSystem.test_S08_two_concurrent_cancel_requests) ... ok
+test_U01_order (tests.test_unit.TestRules.test_U01_order) ... ok
+test_U02_working_hours (tests.test_unit.TestRules.test_U02_working_hours) ... ok
+test_U03_duration (tests.test_unit.TestRules.test_U03_duration) ... ok
+test_U04_overlap (tests.test_unit.TestRules.test_U04_overlap) ... ok
+test_U05_cancel_owner_and_status (tests.test_unit.TestRules.test_U05_cancel_owner_and_status) ... ok
+test_U06_cancel_time_boundary (tests.test_unit.TestRules.test_U06_cancel_time_boundary) ... ok
+test_U07_identifiers (tests.test_unit.TestRules.test_U07_identifiers) ... ok
+test_U08_time_precision (tests.test_unit.TestRules.test_U08_time_precision) ... ok
+
+----------------------------------------------------------------------
+Ran 31 tests in 0.644s
+
+OK

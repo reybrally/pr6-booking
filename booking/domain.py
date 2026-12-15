@@ -28,6 +28,8 @@ class Booking:
 def validate_interval(start: datetime, end: datetime) -> None:
     if start.tzinfo is not None or end.tzinfo is not None:
         raise BookingError("INVALID_TIME", "Use local time without timezone offset")
+    if start.microsecond or end.microsecond:
+        raise BookingError("INVALID_TIME", "Time precision is one second")
     if start >= end:
         raise BookingError("INVALID_ORDER", "Start must precede end")
     if start.date() != end.date() or start.time() < OPENING or end.time() > CLOSING:
